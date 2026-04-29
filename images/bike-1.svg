@@ -1,0 +1,9 @@
+<svg width="100%" height="100%" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bike1Title bike1Desc">
+  <title id="bike1Title">Mountain Bike Demo Photo</title>
+  <desc id="bike1Desc">Placeholder image for mountain bike demo listing.</desc>
+  <rect width="400" height="300" fill="#f5f8fb" />
+  <circle cx="100" cy="220" r="55" fill="#ff6b35" opacity="0.9" />
+  <circle cx="300" cy="220" r="55" fill="#004e89" opacity="0.9" />
+  <path d="M100 220 L160 140 L240 155 L300 100" stroke="#2c3e50" stroke-width="12" fill="none" stroke-linecap="round" />
+  <circle cx="210" cy="150" r="14" fill="#2c3e50" />
+</svg>

@@ -1,0 +1,9 @@
+<svg width="100%" height="100%" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bike4Title bike4Desc">
+  <title id="bike4Title">City Bike Demo Photo</title>
+  <desc id="bike4Desc">Placeholder image for city bike demo listing.</desc>
+  <rect width="400" height="300" fill="#f9fbf9" />
+  <circle cx="110" cy="210" r="50" fill="#1f77f3" opacity="0.9" />
+  <circle cx="290" cy="210" r="50" fill="#ff6b35" opacity="0.9" />
+  <path d="M110 210 L175 155 L240 160 L300 120" stroke="#2c3e50" stroke-width="12" fill="none" stroke-linecap="round" />
+  <circle cx="190" cy="160" r="15" fill="#2c3e50" />
+</svg>

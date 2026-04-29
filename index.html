@@ -3,55 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="S.K Bikes is your trusted second-hand bike marketplace with verified listings, repair services, and easy buying options.">
     <title>S.K - Your Trusted Second-Hand Bikes Marketplace</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
         <div class="nav-container">
-            <div class="logo">S.K Bikes</div>
-            <ul class="nav-links">
+            <a href="#home" class="logo">
+                <img src="images/logo.svg" alt="S.K Bikes logo">
+                <span>S.K Bikes</span>
+            </a>
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#bikes">Bikes</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Find Your Perfect Second-Hand Bike</h1>
-            <p>Quality bikes at affordable prices. Trusted by thousands of riders.</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary">Browse Bikes</button>
-                <button class="btn btn-secondary">Sell Your Bike</button>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Find Your Perfect Second-Hand Bike</h1>
+                <p>Quality bikes at affordable prices. Trusted by thousands of riders.</p>
+                <div class="hero-buttons">
+                    <a href="#bikes" class="btn btn-primary">Browse Bikes</a>
+                    <a href="#contact" class="btn btn-secondary">Sell Your Bike</a>
+                </div>
+                <p class="hero-note">View demo photos of our bikes to explore condition, style, and features before you buy.</p>
             </div>
-        </div>
-        <div class="hero-image">
-            <img src="images/hero-bike.jpg" alt="Second-hand bikes">
-        </div>
-    </section>
+            <div class="hero-image">
+                <img src="images/hero-bike.svg" alt="Demo photo collection of second-hand bikes">
+            </div>
+        </section>
 
     <!-- Featured Bikes Section -->
     <section id="bikes" class="featured-bikes">
         <div class="container">
             <h2>Featured Bikes</h2>
-            <p class="section-subtitle">Browse our latest listings</p>
+            <p class="section-subtitle">Browse demo photos of bikes and our latest listings</p>
             
             <div class="bikes-grid">
                 <!-- Bike Card 1 -->
                 <div class="bike-card">
                     <div class="bike-image">
-                        <img src="images/bike-1.jpg" alt="Mountain Bike">
+                        <img src="images/bike-1.svg" alt="Mountain Bike demo photo">
                         <span class="badge">Featured</span>
                     </div>
                     <div class="bike-info">
@@ -62,7 +68,7 @@
                         <p class="bike-condition">Excellent Condition</p>
                         <div class="bike-footer">
                             <span class="price">₹15,999</span>
-                            <button class="btn-small">View Details</button>
+                            <button type="button" class="btn-small view-details" data-bike-id="bike-1">View Details</button>
                         </div>
                     </div>
                 </div>
@@ -70,7 +76,7 @@
                 <!-- Bike Card 2 -->
                 <div class="bike-card">
                     <div class="bike-image">
-                        <img src="images/bike-2.jpg" alt="Road Bike">
+                        <img src="images/bike-2.svg" alt="Road Bike demo photo">
                         <span class="badge new">New</span>
                     </div>
                     <div class="bike-info">
@@ -81,7 +87,7 @@
                         <p class="bike-condition">Like New</p>
                         <div class="bike-footer">
                             <span class="price">₹22,500</span>
-                            <button class="btn-small">View Details</button>
+                            <button type="button" class="btn-small view-details" data-bike-id="bike-2">View Details</button>
                         </div>
                     </div>
                 </div>
@@ -89,7 +95,7 @@
                 <!-- Bike Card 3 -->
                 <div class="bike-card">
                     <div class="bike-image">
-                        <img src="images/bike-3.jpg" alt="Hybrid Bike">
+                        <img src="images/bike-3.svg" alt="Hybrid Bike demo photo">
                         <span class="badge">Popular</span>
                     </div>
                     <div class="bike-info">
@@ -100,7 +106,7 @@
                         <p class="bike-condition">Very Good</p>
                         <div class="bike-footer">
                             <span class="price">₹12,499</span>
-                            <button class="btn-small">View Details</button>
+                            <button type="button" class="btn-small view-details" data-bike-id="bike-3">View Details</button>
                         </div>
                     </div>
                 </div>
@@ -108,7 +114,7 @@
                 <!-- Bike Card 4 -->
                 <div class="bike-card">
                     <div class="bike-image">
-                        <img src="images/bike-4.jpg" alt="City Bike">
+                        <img src="images/bike-4.svg" alt="City Bike demo photo">
                     </div>
                     <div class="bike-info">
                         <h3>City Bike - 2020</h3>
@@ -118,7 +124,7 @@
                         <p class="bike-condition">Good</p>
                         <div class="bike-footer">
                             <span class="price">₹8,999</span>
-                            <button class="btn-small">View Details</button>
+                            <button type="button" class="btn-small view-details" data-bike-id="bike-4">View Details</button>
                         </div>
                     </div>
                 </div>
@@ -129,6 +135,22 @@
             </div>
         </div>
     </section>
+
+    <div class="bike-modal" id="bike-modal" aria-hidden="true">
+        <div class="bike-modal-content" role="dialog" aria-modal="true" aria-labelledby="bike-modal-title">
+            <button class="modal-close" type="button" aria-label="Close bike details">×</button>
+            <div class="modal-bike-image">
+                <img src="" alt="" id="modal-bike-image">
+            </div>
+            <div class="modal-bike-details">
+                <h3 id="bike-modal-title">Bike Details</h3>
+                <p class="modal-specs" id="modal-bike-specs"></p>
+                <p class="modal-condition" id="modal-bike-condition"></p>
+                <p class="modal-description" id="modal-bike-description"></p>
+                <span class="modal-price" id="modal-bike-price"></span>
+            </div>
+        </div>
+    </div>
 
     <!-- Why Choose Us Section -->
     <section id="about" class="why-choose-us">
@@ -218,14 +240,25 @@
                     </div>
                 </div>
                 <form class="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <label>
+                        Your Name
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </label>
+                    <label>
+                        Your Email
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </label>
+                    <label>
+                        Your Message
+                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </label>
                     <button type="submit" class="btn btn-primary">Send Message</button>
                 </form>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
